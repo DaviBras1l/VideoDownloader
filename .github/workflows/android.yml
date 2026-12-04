@@ -33,10 +33,10 @@ jobs:
       - name: Extrair projeto
         run: |
           unzip VideoDownloaderAndroid_GitHubBuild.zip -d buildsrc
-          test -d buildsrc/VideoDownloaderAndroid/app
+          test -d buildsrc/app
 
       - name: Compilar APK
-        working-directory: buildsrc/VideoDownloaderAndroid
+        working-directory: buildsrc
         run: gradle :app:assembleDebug
 
       - name: Disponibilizar APK
