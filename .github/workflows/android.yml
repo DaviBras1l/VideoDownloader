@@ -12,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -20,7 +21,10 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - uses: gradle/actions/setup-gradle@v6
         with:
@@ -35,7 +39,8 @@ jobs:
         working-directory: buildsrc/VideoDownloaderAndroid
         run: gradle :app:assembleDebug
 
-      - uses: actions/upload-artifact@v4
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
         with:
           name: VideoDownloader-APK
           path: buildsrc/VideoDownloaderAndroid/app/build/outputs/apk/debug/app-debug.apk
